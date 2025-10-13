@@ -975,6 +975,72 @@ But this simple signature hides a lot of complexity underneath. The real challen
 layout: center
 ---
 
+# Getting There Was Not Easy
+
+<div class="text-xl space-y-6 max-w-5xl mx-auto">
+
+<div class="grid grid-cols-2 gap-6 text-base">
+
+<div class="space-y-3">
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Record as interface</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Options as parameter</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Record as pointer</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Logger.WithAttributes</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Record attributes as slice</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Use any instead of Value</div>
+</div>
+
+<div class="space-y-3">
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Severity encapsulating number+text</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Reuse attribute package</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Mix receiver types for Record</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Add helper methods to Logger</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Rename KeyValue to Attr</div>
+  <div v-click class="p-3 bg-red-900/30 rounded border-l-4 border-red">Reuse slog types</div>
+</div>
+
+</div>
+
+<div v-click class="text-center mt-8 p-4 bg-gray-800 rounded-lg border-l-4 border-yellow">
+  <div class="font-bold text-yellow">⚖️ Each rejected for performance, safety, or API consistency reasons</div>
+</div>
+
+</div>
+
+<!--
+Getting to our current design wasn't straightforward. We evaluated many different approaches and rejected them for various reasons. Let me walk through each of the 12 rejected alternatives:
+
+[click] Record as interface - We considered making Record an interface, but structs are more performant for value objects. Interfaces hurt performance due to indirect calls being less optimized.
+
+[click] Options as parameter - We tried passing options as parameters, but variadic arguments are always heap allocated, which conflicted with our zero-allocation goals.
+
+[click] Record as pointer - We explored using pointers for records, but passing by value is safer (reduces nil panics), follows slog's design, and can avoid heap allocations.
+
+[click] Logger.WithAttributes - We thought about adding WithAttributes to Logger, but variadic slices are always heap allocated and this approach wouldn't be specification compliant.
+
+[click] Record attributes as slice - We tried using attribute slices, but this requires sync.Pool complexity to avoid allocations and is prone to use-after-free bugs when users retain references.
+
+[click] Use any instead of Value - We considered using Go's any type instead of our Value type, but Go's any doesn't match the OpenTelemetry specification's any type, and using interfaces hurts performance.
+
+[click] Severity encapsulating number+text - We explored combining severity number and text into one type, but the spec defines them as separate fields, and having getters/setters for combined values creates unpleasant UX.
+
+[click] Reuse attribute package - We looked at reusing the existing attribute package, but log attributes have different semantics than common attributes - they're not the same concept.
+
+[click] Mix receiver types for Record - We tried mixing receiver types like slog does, but our benchmarks showed no performance benefit and it violates Go style guidelines that recommend consistency.
+
+[click] Add helper methods to Logger - We considered adding convenience methods to Logger (like Info, Error, etc.), but that would break specification compliance since the spec only defines Emit.
+
+[click] Rename KeyValue to Attr - We debated renaming KeyValue to Attr for clarity, but KeyValue is used for multiple semantics (attributes, map items, body values), not just attributes.
+
+[click] Reuse slog types - We looked at reusing slog types directly, but we need to evolve independently from slog and maintain specification compliance.
+
+[click] Every single alternative was rejected for concrete reasons - usually performance, memory safety, or API consistency concerns. This shows how much thought went into getting the design right.
+-->
+
+---
+layout: center
+---
+
 # Record API - Inline Attributes Optimization
 
 <div class="text-2xl mt-8 mb-8">
