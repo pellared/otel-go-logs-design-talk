@@ -630,6 +630,60 @@ Our design process was quite structured and methodical.
 
 ---
 layout: center
+---
+
+# Constraints and Values
+
+<div class="text-2xl text-left mx-auto space-y-8 max-w-5xl">
+
+<v-clicks>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-red">
+  🎯 <div>
+    <div class="font-bold text-red">Specification compliance - MUST</div>
+    <div class="text-lg text-gray-300">Backwards-compatible changes to the spec are acceptable</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  ⚡ <div>
+    <div class="font-bold text-orange">High performance - CRITICAL</div>
+    <div class="text-lg text-gray-300">Applications can emit enormous amounts of logs</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  🤝 <div>
+    <div class="font-bold text-blue">User-friendliness - IMPORTANT</div>
+    <div class="text-lg text-gray-300">Backwards-compatibility + similarity to other OTel APIs and slog</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Before diving into specific design decisions, let me outline our core constraints and values, in order of priority.
+
+[click] First and most important: specification compliance is a MUST. 
+We have to follow the OpenTelemetry specification, but we noted that some parts of the specification can be changed in backwards-compatible ways if needed.
+This gives us some flexibility while maintaining compliance.
+
+[click] Second: high performance is CRITICAL for logs specifically. 
+Unlike traces where you might have a few spans per request, or metrics that are aggregated, 
+applications can emit an enormous amount of logs - hundreds or thousands per request in some cases. 
+Performance isn't just nice-to-have, it's essential.
+
+[click] Third: user-friendliness is IMPORTANT. 
+This means two things: backwards-compatibility so we don't break existing code, 
+and similarity to APIs that Go developers already know - specifically other OpenTelemetry APIs and the standard library's slog package.
+
+These priorities guided every decision we made.
+-->
+
+---
+layout: center
 class: text-center
 ---
 
@@ -642,11 +696,17 @@ class: text-center
 
 <div class="text-xl space-y-6 max-w-4xl mx-auto">
   <div class="p-6 bg-gray-800 rounded-lg border border-gray-600">
-  <a href="https://github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md">
-    <div class="font-mono text-blue text-lg" hover:bg="white op-10">
-      github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md
+    <a href="https://github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md">
+      <div class="font-mono text-blue text-lg mb-4" hover:bg="white op-10">
+        github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md
+      </div>
+    </a>
+    <div class="text-left text-gray-300 space-y-2 text-base">
+      <div>📋 <strong>Our constraints</strong> - performance, spec compliance, user-friendliness</div>
+      <div>⚖️ <strong>Trade-offs we considered</strong> - design decisions and their implications</div>
+      <div>❌ <strong>Rejected alternatives</strong> - what we didn't choose and why</div>
+      <div>🔧 <strong>Implementation details</strong> - technical specifics and rationale</div>
     </div>
-  </a>
   </div>
 </div>
 
