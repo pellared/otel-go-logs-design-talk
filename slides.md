@@ -175,4 +175,180 @@ It provides a unified approach to observability across different signals such as
 Whether you're sending data to Jaeger, Prometheus, Splunk, or any other observability platform, OpenTelemetry provides the common foundation.
 -->
 
+---
+layout: center
+class: text-center
+---
 
+<h1>
+<strong>
+<span class="text-orange">Open</span>
+<span class="text-blue">Telemetry</span>
+Logs
+</strong>
+Data Model
+</h1>
+<div class="text-2xl text-left mx-auto space-y-6 max-w-3xl">
+<v-clicks>
+
+```json {1-2|3-5|6-7|8|9-14|15-19|20-22}
+"Timestamp": "2023-11-15T09:15:20.250Z",
+"ObservedTimestamp": "2023-11-15T09:15:20.251Z", 
+"TraceId": "b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3",
+"SpanId": "c1d2e3f4a5b6c7d8",
+"TraceFlags": 1,
+"SeverityText": "ERROR",
+"SeverityNumber": 17,
+"Body": "Exception occurred while fetching user data",
+"Attributes": {
+  "exception.type": "java.sql.SQLTransientConnectionException",
+  "exception.message": "Connection timeout after 3000ms",
+  "user.id": "alice",
+  "db.operation": "select"
+},
+"Resource": {
+  "service.name": "user-service",
+  "service.version": "1.5.2", 
+  "deployment.environment": "staging"
+},
+"InstrumentationScope": {
+  "Name": "org.example.user.controller.UserController"
+}
+```
+
+
+<span class="text-xl mb-6 text-orange">
+  Not just strings with timestamps.
+</span>
+<span class="mt-8 text-xl font-bold text-blue">
+  Logs that carry context.
+</span>
+
+</v-clicks>
+</div>
+
+<!--
+In OpenTelemetry, a log record isn't just a string with a timestamp. It's a structured piece of telemetry with:
+
+[click] timestamps when it happened and when it was captured
+
+[click] trace context for correlation magic
+
+[click] proper severity level
+
+[click] actual log message or payload
+
+[click] any additional metadata or log fields
+
+[click] Resource allows identifying the software that emitted the log record
+
+[click] Instrumentation scope containing information about the source code that emitted the log record
+
+[click]
+This isn't just making your regular logging more complicated.
+
+[click]
+It is structured logging that actually integrates with your traces.
+
+-->
+
+---
+layout: center
+---
+
+# complex data
+
+<div class="mb-8">
+  <div class="text-2xl text-blue mb-4">
+    <code class="text-orange">Attribute</code> and <code class="text-orange">Body</code> values can be complex
+    (<code class="text-green">AnyValue</code>).
+  </div>
+  
+  <div class="text-2xl">
+    <code class="text-green">AnyValue</code> can be one of:
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-4 max-w-4xl mx-auto text-xl">
+<v-clicks>
+
+<div class="flex items-center gap-4 p-4 bg-gray-800 rounded-lg border-l-4 border-blue">
+  🔤 <span class="font-mono text-blue">primitive value</span> <span class="text-gray">(<code>string</code>, <code>int</code>, <code>bool</code>, <code>double</code>)</span>
+</div>
+
+<div class="flex items-center gap-4 p-4 bg-gray-800 rounded-lg border-l-4 border-green">
+  📋 <span class="font-mono text-green">array of AnyValue</span>
+</div>
+
+<div class="flex items-center gap-4 p-4 bg-gray-800 rounded-lg border-l-4 border-purple">
+  🗂️ <span class="font-mono text-purple">map of string to AnyValue</span>
+</div>
+
+<div class="flex items-center gap-4 p-4 bg-gray-800 rounded-lg border-l-4 border-yellow">
+  💾 <span class="font-mono text-yellow">byte array (BLOB)</span>
+</div>
+
+<div class="flex items-center gap-4 p-4 bg-gray-800 rounded-lg border-l-4 border-gray">
+  ⚪ <span class="font-mono text-gray">empty value</span>
+</div>
+
+</v-clicks>
+</div>
+
+<!--
+The Body and Attributes fields in OpenTelemetry logs can contain complex data structures.
+Not just simple strings and numbers.
+The value can be:
+
+[click] primitive value like text, number or boolean value,
+
+[click] an array of any value, meaning that the first item in an array can be a string and the second item can be an integer
+
+[click] a map of string to any value, meaning you can compose any nested structure like a Matryoshka doll,
+
+[click] or even a binary object,
+
+[click] at last it can be nothing.
+
+You can approximate it to something like BSON format.
+
+-->
+
+---
+layout: center
+---
+
+# Complex values
+
+```json
+"gen_ai.request.model": "gpt-4-turbo",
+"gen_ai.usage.input_tokens": 110,
+"gen_ai.usage.output_tokens": 45,
+"gen_ai.prompt": [
+  {
+    "role": "system",
+    "content": "You are a helpful and knowledgeable AI assistant from Splunk."
+  },
+  {
+    "role": "user",
+    "content": "What is OpenTelemetry?"
+  }
+],
+"gen_ai.completion": [
+  {
+    "role": "assistant",
+    "content": "OpenTelemetry is an open-source observability framework for collecting telemetry data."
+  }
+]
+```
+
+<div class="mt-6 text-lg">
+  <span class="text-green">✨</span> Rich, structured, meaningful data!
+</div>
+
+
+<!--
+Here are some examples of complex attributes.
+
+This means you can log entire payloads, complex error objects, or structured events without flattening them into strings..
+-->
