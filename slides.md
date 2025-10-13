@@ -975,6 +975,52 @@ But this simple signature hides a lot of complexity underneath. The real challen
 layout: center
 ---
 
+# Record API - Inline Attributes Optimization
+
+<div class="text-2xl mt-8 mb-8">
+  Inspired by <span class="text-orange">slog</span> for high performance
+</div>
+
+<div class="text-xl space-y-6 max-w-5xl mx-auto">
+
+<v-clicks>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  <div class="font-bold text-blue text-xl mb-3">🎯 Inline Attribute Array</div>
+  <div class="text-gray-300 text-base space-y-2">
+    <div>• <code class="text-orange">front [5]KeyValue</code> - inline array for first 5 attributes</div>
+    <div>• Covers <strong>95% of all use-cases</strong> without heap allocation</div>
+    <div>• Only allocates <code class="text-green">back []KeyValue</code> slice when needed</div>
+  </div>
+</div>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  <div class="font-bold text-green text-xl mb-3">🔧 AddAttributes Method</div>
+  <div class="text-gray-300 text-base space-y-2">
+    <div>• Fills inline array first, then extends to slice</div>
+    <div>• <code class="text-orange">WalkAttributes</code> iterates efficiently over both</div>
+    <div>• Zero heap allocations for typical log records</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+The Record API uses a clever inline attributes optimization inspired by slog's design.
+
+[click] The key insight is an inline array that holds the first 5 attributes directly in the Record struct. This covers 95% of all logging use-cases without any heap allocation. Only when you have more than 5 attributes does it allocate a separate slice.
+
+[click] The AddAttributes method fills the inline array first, then extends to the slice when needed. WalkAttributes efficiently iterates over both the inline array and the slice. For typical log records with just a few attributes, this means zero heap allocations.
+
+This design achieves the critical goal: calls to Emit on the hot path are extremely fast because most Records never trigger a heap allocation.
+-->
+
+---
+layout: center
+---
+
 # Getting There Was Not Easy
 
 <div class="text-xl space-y-6 max-w-5xl mx-auto">
@@ -1037,50 +1083,5 @@ Getting to our current design wasn't straightforward. We evaluated many differen
 [click] Every single alternative was rejected for concrete reasons - usually performance, memory safety, or API consistency concerns. This shows how much thought went into getting the design right.
 -->
 
----
-layout: center
----
-
-# Record API - Inline Attributes Optimization
-
-<div class="text-2xl mt-8 mb-8">
-  Inspired by <span class="text-orange">slog</span> for high performance
-</div>
-
-<div class="text-xl space-y-6 max-w-5xl mx-auto">
-
-<v-clicks>
-
-<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
-  <div class="font-bold text-blue text-xl mb-3">🎯 Inline Attribute Array</div>
-  <div class="text-gray-300 text-base space-y-2">
-    <div>• <code class="text-orange">front [5]KeyValue</code> - inline array for first 5 attributes</div>
-    <div>• Covers <strong>95% of all use-cases</strong> without heap allocation</div>
-    <div>• Only allocates <code class="text-green">back []KeyValue</code> slice when needed</div>
-  </div>
-</div>
-
-<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-green">
-  <div class="font-bold text-green text-xl mb-3">🔧 AddAttributes Method</div>
-  <div class="text-gray-300 text-base space-y-2">
-    <div>• Fills inline array first, then extends to slice</div>
-    <div>• <code class="text-orange">WalkAttributes</code> iterates efficiently over both</div>
-    <div>• Zero heap allocations for typical log records</div>
-  </div>
-</div>
-
-</v-clicks>
-
-</div>
-
-<!--
-The Record API uses a clever inline attributes optimization inspired by slog's design.
-
-[click] The key insight is an inline array that holds the first 5 attributes directly in the Record struct. This covers 95% of all logging use-cases without any heap allocation. Only when you have more than 5 attributes does it allocate a separate slice.
-
-[click] The AddAttributes method fills the inline array first, then extends to the slice when needed. WalkAttributes efficiently iterates over both the inline array and the slice. For typical log records with just a few attributes, this means zero heap allocations.
-
-This design achieves the critical goal: calls to Emit on the hot path are extremely fast because most Records never trigger a heap allocation.
--->
 
 
