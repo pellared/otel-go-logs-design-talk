@@ -1184,6 +1184,59 @@ The most important lesson: good API design is a process, not a destination. It r
 
 ---
 layout: center
+---
+
+# Extras
+
+<div class="text-xl space-y-6 max-w-5xl mx-auto">
+
+<v-clicks>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  <div class="text-gray-300 text-base">
+    <a href="https://www.youtube.com/watch?v=ZMZpH4yT7M0" class="text-blue hover:underline">🧠 Understanding Allocations: the Stack and the Heap</a> by Jacob Walker - describes escape analysis in detail
+  </div>
+</div>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  <div class="text-gray-300 text-base">
+    <a href="https://www.youtube.com/watch?v=tC4Jt3i62ns" class="text-green hover:underline">📊 A Fast Structured Logging Package</a> by Jonathan Amsterdam - GopherCon Europe 2023
+  </div>
+</div>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  <div class="text-gray-300 text-base">
+    <a href="https://goperf.dev/01-common-patterns/" class="text-orange hover:underline">⚡ Common Go Patterns for Performance</a> - practical optimization techniques
+  </div>
+</div>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-purple">
+  <div class="text-gray-300 text-base space-y-2">
+    <div><a href="https://go.dev/doc/diagnostics" class="text-purple hover:underline">🔧 Go Diagnostics</a> - profiling and debugging tools</div>
+    <div><a href="https://go.dev/doc/gc-guide" class="text-purple hover:underline">🗑️ Go GC Guide</a> - garbage collector tuning and understanding</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+These resources were instrumental in helping me understand the technical foundations needed for high-performance Go API design:
+
+[click] Jacob Walker's presentation on memory management helped me understand when and why allocations happen, which was crucial for achieving zero-allocation goals.
+
+[click] Jonathan Amsterdam's talk about slog design provided invaluable insights into structured logging performance patterns that we adapted for OpenTelemetry.
+
+[click] The Go performance patterns guide gave practical techniques for optimization that we applied throughout our design process.
+
+[click] The official Go documentation on diagnostics and garbage collection helped us understand how to measure and optimize our implementation effectively.
+
+These resources formed the technical foundation that enabled our evidence-based design approach.
+-->
+
+---
+layout: center
 class: text-center
 ---
 
