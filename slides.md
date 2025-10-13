@@ -794,6 +794,8 @@ This is exactly what "test, don't trust" looks like.
 Every major design decision was backed by similar benchstat comparisons.
 -->
 
+
+
 ---
 layout: center
 class: text-center
@@ -835,5 +837,82 @@ This isn't just a brief overview - it's a comprehensive analysis of our constrai
 The document also served a crucial practical purpose: it helped us avoid checking the same proposals multiple times and provided a clear record of what proposals had already been validated. This prevented us from going in circles and ensured we didn't waste time re-evaluating ideas we'd already tested and rejected.
 -->
 
+---
+layout: center
+class: text-center
+---
 
+# Logger.Emit - The Hot Path
+
+<div class="text-2xl mt-8 mb-8">
+  <span class="text-orange">The most critical part</span> of the Logs API
+</div>
+
+<div class="text-xl space-y-6 max-w-4xl mx-auto">
+  <div v-click class="p-6 bg-gray-800 rounded-lg border-l-4 border-red">
+    <div class="font-bold text-red text-xl mb-3">🔥 Performance Critical</div>
+    <div class="text-gray-300 text-base space-y-2">
+      <div>• Calls to <code class="text-orange">Emit</code> are supposed to be on the <strong>hot path</strong></div>
+      <div>• Applications can call this method thousands of times per second</div>
+      <div>• Every nanosecond and allocation matters</div>
+    </div>
+  </div>
+  
+  <div v-click class="p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+    <div class="font-bold text-blue text-xl mb-3">🎯 Design Challenges</div>
+    <div class="text-gray-300 text-base space-y-2">
+      <div>• Accept complex <code class="text-green">AnyValue</code> types efficiently</div>
+      <div>• Support variable number of attributes without allocations</div>
+      <div>• Maintain type safety and user-friendliness</div>
+    </div>
+  </div>
+</div>
+
+<!--
+Let me talk about Logger.Emit - this is arguably the most critical part of the entire Logs API.
+
+[click] This method sits on the hot path. When I say hot path, I mean applications might call this method thousands of times per second during normal operation. Every nanosecond matters, every allocation counts.
+
+[click] The design challenges are significant. We need to accept complex AnyValue types efficiently - remember those nested maps and arrays I showed earlier. We need to support a variable number of attributes without forcing allocations. And we need to maintain type safety and user-friendliness throughout all of this.
+
+The pressure is enormous because if we got this wrong, we'd either have an unusably slow API or we'd compromise on the rich data model that makes OpenTelemetry logs special.
+-->
+
+---
+layout: center
+---
+
+# Logger.Emit Signature
+
+<div class="text-xl space-y-8 max-w-5xl mx-auto">
+
+<v-clicks>
+
+```go
+func (l *Logger) Emit(ctx context.Context, r Record)
+```
+
+<div class="p-4 bg-gray-800 rounded-lg border-l-4 border-blue">
+  <div class="font-bold text-blue mb-2">🎯 Simple and familiar</div>
+  <div class="text-gray-300">Similar to other OpenTelemetry APIs and Go logging patterns</div>
+</div>
+
+<div class="p-4 bg-gray-800 rounded-lg border-l-4 border-green">
+  <div class="font-bold text-green mb-2">📦 All-in-one Record</div>
+  <div class="text-gray-300">Single parameter carries all log data - easy to extend, efficient to pass</div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Let me show you the signature we settled on for Logger.Emit.
+
+[click] The method signature is intentionally simple and familiar. It takes a context and a Record, just like many other Go APIs you've seen. This follows the pattern feels natural to Go developers. The Record struct contains all the log data. 
+
+[click] The all-in-one Record approach has several advantages. It's easy to extend with new fields without breaking the API. It's efficient to pass around - just one parameter instead of a dozen. And it maps cleanly to the OpenTelemetry log data model we saw earlier.
+
+But this simple signature hides a lot of complexity underneath. The real challenge was making Record creation and manipulation as efficient as possible.
+-->
 
