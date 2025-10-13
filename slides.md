@@ -89,3 +89,33 @@ But if something is not clear, don't blame my English.
 It simply means I have no idea what I am talking about.
 Or that I am bad at reading.
 -->
+
+--
+layout: center
+---
+
+# `init()`
+
+<div class="text-2xl text-left mx-auto space-y-6 max-w-3xl">
+
+<v-clicks>
+
+📚 OpenTelemetry Logs
+
+🔧 Logging
+
+⚡  Designing Logs API
+
+</v-clicks>
+
+</div>
+
+<!--
+This talk is going to cover the following topics:
+
+[click] what is OpenTelemetry,
+
+[click] how you can emit logs and why we need an OpenTelemetry Logs API,
+
+[click] OTel Go Logs design decisions.
+-->
