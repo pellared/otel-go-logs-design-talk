@@ -43,7 +43,11 @@ by Robert Pająk
 </div>
 
 <!--
-The last comment block of each slide will be treated as slide notes. It will be visible and editable in Presenter Mode along with the slide. [Read more in the docs](https://sli.dev/guide/syntax.html#notes)
+Welcome to my talk, which I prepared this morning in just a few hours.
+Unfortunately, our second speaker is not feeling well and cannot be with us today.
+Therefore, I decided to share some insights I learned while designing the OpenTelemetry Go Logs API.
+Since I started preparing this talk at 10:00 AM today, it may be chaotic.
+However, I hope it will still provide value and be better than having no talk at all.
 -->
 
 ---
