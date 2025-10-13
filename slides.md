@@ -350,8 +350,12 @@ layout: center
 <!--
 Here are some examples of complex attributes.
 
-This means you can log entire payloads, complex error objects, or structured events without flattening them into strings..
+This means you can log entire payloads, complex error objects, or structured events without flattening them into strings.
 -->
+
+---
+layout: section
+---
 
 # log vs event
 
@@ -433,4 +437,55 @@ Events are intentional, instrumented with purpose, not sprinkled around like deb
 This matters because platforms can now treat Events as first-class citizens.
 
 You can index them differently, correlate them intelligently, and maybe even generate useful alerts instead of just noise.
+-->
+
+---
+layout: center
+---
+
+# How to emit logs in OpenTelemetry?
+
+<div class="text-2xl text-left mx-auto space-y-8 max-w-4xl">
+
+<v-clicks>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  📁 <div>
+    <div class="font-bold text-blue">File stream capture</div>
+    <div class="text-lg text-gray-300">Using OpenTelemetry Collector to capture log files</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  🌉 <div>
+    <div class="font-bold text-green">Log bridge</div>
+    <div class="text-lg text-gray-300">Using existing logging libraries (log4j, slog, etc.) with OTel bridge</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  🔧 <div>
+    <div class="font-bold text-orange">Logs API</div>
+    <div class="text-lg text-gray-300">Direct instrumentation using OpenTelemetry Logs API</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+There are three main ways to emit logs in OpenTelemetry:
+
+[click] First, you can capture file streams using the OpenTelemetry Collector. 
+This is great for existing applications that already write logs to files.
+The Collector can tail these files and convert them to OpenTelemetry format.
+
+[click] Second, you can use a log bridge with your existing logging library.
+For example, if you're using log4j in Java or slog in Go, you can install a bridge that automatically converts your regular log statements into OpenTelemetry log records.
+This is the most common approach because it requires minimal changes to existing code.
+
+[click] Third, you can use the OpenTelemetry Logs API directly.
+This gives you the most control and allows you to create rich, structured log records with all the OpenTelemetry features we just discussed.
+This is what we'll be focusing on for the rest of this talk.
 -->
