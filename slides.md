@@ -1124,5 +1124,63 @@ One particularly interesting ongoing change is the work to add complex values to
 The key lesson here is that good API design isn't just about getting it right once - it's about building something that can evolve gracefully as requirements change. Our methodical approach to design decisions, comprehensive documentation, and performance validation gives us the foundation to adapt to future specification changes while maintaining the performance and user experience that makes the API valuable.
 -->
 
+---
+layout: center
+class: text-center
+---
+
+# TL;DR
+
+
+<div class="text-xl space-y-3 max-w-5xl mx-auto">
+
+<v-clicks>
+
+<div class="p-3 bg-gray-800 rounded-lg border-l-4 border-blue">
+  <div class="font-bold text-blue text-xl mb-3">🎯 Clear Priorities Matter</div>
+  <div class="text-gray-300 text-base">
+    Define constraints and requirements with priorities.
+  </div>
+</div>
+
+<div class="p-3 bg-gray-800 rounded-lg border-l-4 border-green">
+  <div class="font-bold text-green text-xl mb-3">🔬 Test, Don't Trust</div>
+  <div class="text-gray-300 text-base">
+    Every design decision validated with tests and benchmarks.
+  </div>
+</div>
+
+<div class="p-3 bg-gray-800 rounded-lg border-l-4 border-orange">
+  <div class="font-bold text-orange text-xl mb-3">📋 Document Everything</div>
+  <div class="text-gray-300 text-base">
+    Comprehensive design docs prevent going in circles and help with evolution.
+  </div>
+</div>
+
+<div class="p-3 bg-gray-800 rounded-lg border-l-4 border-yellow">
+  <div class="font-bold text-yellow text-xl mb-3">🔄 Design for Evolution</div>
+  <div class="text-gray-300 text-base">
+    APIs must evolve gracefully as requirements change.
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Here are the key takeaways from our OpenTelemetry Go Logs API design journey:
+
+[click] Clear priorities matter. We defined our constraints with explicit priorities: specification compliance first, performance second, user-friendliness third. This framework guided every single decision we made.
+
+[click] Test, don't trust. Every design decision was validated with actual benchmarks. We used benchstat extensively to compare approaches and ensure our assumptions were correct. If we thought something would be faster, we proved it with data.
+
+[click] Document everything. Our comprehensive design document wasn't just documentation - it was a practical tool that prevented us from going in circles and provides the foundation for future evolution.
+
+[click] Design for evolution, not perfection. APIs must evolve gracefully as specifications change. Our methodical approach created foundations that can adapt to future requirements while maintaining performance and user experience.
+
+The most important lesson: good API design is a process, not a destination. It requires discipline, measurement, and the humility to test your assumptions against reality.
+-->
+
 
 
