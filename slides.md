@@ -598,17 +598,17 @@ layout: center
   </div>
 </div>
 
-<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
-  📋 <div>
-    <div class="font-bold text-orange">Design document</div>
-    <div class="text-lg text-gray-300">Comprehensive markdown document explaining decisions and trade-offs</div>
-  </div>
-</div>
-
 <div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-purple">
   🧪 <div>
     <div class="font-bold text-purple">Working prototype with benchmarks</div>
     <div class="text-lg text-gray-300">Proof of concept implementation to validate design decisions</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  📋 <div>
+    <div class="font-bold text-orange">Design document</div>
+    <div class="text-lg text-gray-300">Comprehensive markdown document explaining decisions and trade-offs</div>
   </div>
 </div>
 
@@ -623,9 +623,9 @@ Our design process was quite structured and methodical.
 
 [click] First, we defined our constraints and values with clear priorities. The key challenge was creating a performant API that was specification compliant with an intuitive and user-friendly design. Performance was seen as one of the most important characteristics for logging libraries in Go.
 
-[click] We documented everything in a comprehensive design document - a markdown file that explains all our decisions, trade-offs, and rejected alternatives. This became our single source of truth and helped us think through edge cases.
-
 [click] We created a working prototype with extensive benchmarks. This wasn't just theoretical - we needed proof that our design decisions actually delivered the performance we promised. The benchmarks were inspired by slog's approach, since the Go team also prioritized speed and interoperability.
+
+[click] We documented everything in a comprehensive design document - a markdown file that explains all our decisions, trade-offs, and rejected alternatives. This became our single source of truth and helped us think through edge cases.
 -->
 
 ---
@@ -684,10 +684,76 @@ These priorities guided every decision we made.
 
 ---
 layout: center
+---
+
+# The Prototype Development
+
+<div class="text-2xl text-left mx-auto space-y-6 max-w-5xl">
+
+<v-clicks>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  🔄 <div>
+    <div class="font-bold text-blue">Long-living draft PR</div>
+    <div class="text-lg text-gray-300">Working prototype with "current" version always available for testing</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  📊 <div>
+    <div class="font-bold text-green">Benchmarks inspired by slog</div>
+    <div class="text-lg text-gray-300">Performance testing approach from Go standard library team</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  ⚖️ <div>
+    <div class="font-bold text-orange">Every change validated</div>
+    <div class="text-lg text-gray-300">Spec compliance, user-friendliness, and performance benchmarks</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-purple">
+  🔬 <div>
+    <div class="font-bold text-purple">Test, don't trust</div>
+    <div class="text-lg text-gray-300">Every assumption validated with benchstat comparisons</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Our development approach was very empirical and evidence-based.
+
+[click] We maintained a long-living draft pull request with the current version of our prototype. 
+This meant we always had a working implementation that people could test and experiment with.
+It wasn't just theoretical design - it was real, runnable code.
+
+[click] Our benchmarks were inspired by slog's approach. 
+The Go standard library team had already solved similar performance challenges when designing slog, 
+so we learned from their methodology and adapted their benchmarking techniques.
+
+[click] Every single change and proposal was validated against our three core values. 
+We checked specification compliance, evaluated user-friendliness, 
+and most importantly, ran performance benchmarks to measure the impact.
+No change was accepted without this validation.
+
+[click] We had a strict rule: test, don't trust. 
+Every assumption and design decision had to be verified with actual benchmarks.
+We used benchstat extensively to compare performance between different versions and approaches.
+If we thought something would be faster, we proved it. If we were wrong, we changed course.
+
+This rigorous approach helped us avoid performance regressions and ensured our design decisions were based on data, not assumptions.
+-->
+
+---
+layout: center
 class: text-center
 ---
 
-# 📋 Design Document
+# Design Document
 
 <div class="text-2xl mt-8 mb-12">
   <span class="text-orange">Most design decisions</span> are documented
