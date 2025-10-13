@@ -102,8 +102,6 @@ layout: center
 
 📚 OpenTelemetry Logs
 
-🔧 Logging
-
 ⚡  Designing Logs API
 
 </v-clicks>
@@ -113,9 +111,7 @@ layout: center
 <!--
 This talk is going to cover the following topics:
 
-[click] what is OpenTelemetry,
-
-[click] how you can emit logs and why we need an OpenTelemetry Logs API,
+[click] what is OpenTelemetry, how you can emit logs and why we need an OpenTelemetry Logs API,
 
 [click] OTel Go Logs design decisions.
 -->
@@ -549,5 +545,32 @@ You avoid the bridge overhead and get access to all the rich features of the Ope
 [click] Finally, it enables cross-signal attribute reuse. 
 You can share attributes and context between your traces, metrics, and logs, 
 creating a more cohesive observability experience where all signals are naturally correlated.
+-->
+
+---
+layout: section
+class: text-center
+---
+
+<h1>
+Designing<br>
+<strong>
+<span class="text-orange">OTel </span>
+<span class="text-blue">Go</span>
+Logs API
+</strong>
+</h1>
+
+<div class="text-2xl mt-8 opacity-75">
+  Design decisions, trade-offs, and lessons learned
+</div>
+
+<!--
+Now let's dive into the main part of this talk - the actual design decisions we made when implementing the OpenTelemetry Go Logs API.
+
+I'll share some of the key challenges we faced, the trade-offs we considered, and the lessons we learned along the way.
+
+This is where things get more technical and Go-specific.
+Some insights will be valuable even if you're working with other languages.
 -->
 
