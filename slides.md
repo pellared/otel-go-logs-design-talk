@@ -909,10 +909,57 @@ func (l *Logger) Emit(ctx context.Context, r Record)
 <!--
 Let me show you the signature we settled on for Logger.Emit.
 
-[click] The method signature is intentionally simple and familiar. It takes a context and a Record, just like many other Go APIs you've seen. This follows the pattern feels natural to Go developers. The Record struct contains all the log data. 
+[click] The method signature is intentionally simple and familiar. It takes a context and a Record, just like many other Go APIs you've seen. This follows the pattern established by other OpenTelemetry APIs and feels natural to Go developers.
 
 [click] The all-in-one Record approach has several advantages. It's easy to extend with new fields without breaking the API. It's efficient to pass around - just one parameter instead of a dozen. And it maps cleanly to the OpenTelemetry log data model we saw earlier.
 
 But this simple signature hides a lot of complexity underneath. The real challenge was making Record creation and manipulation as efficient as possible.
 -->
+
+---
+layout: center
+---
+
+# Record API - Inline Attributes Optimization
+
+<div class="text-2xl mt-8 mb-8">
+  Inspired by <span class="text-orange">slog</span> for high performance
+</div>
+
+<div class="text-xl space-y-6 max-w-5xl mx-auto">
+
+<v-clicks>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  <div class="font-bold text-blue text-xl mb-3">🎯 Inline Attribute Array</div>
+  <div class="text-gray-300 text-base space-y-2">
+    <div>• <code class="text-orange">front [5]KeyValue</code> - inline array for first 5 attributes</div>
+    <div>• Covers <strong>95% of all use-cases</strong> without heap allocation</div>
+    <div>• Only allocates <code class="text-green">back []KeyValue</code> slice when needed</div>
+  </div>
+</div>
+
+<div class="p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  <div class="font-bold text-green text-xl mb-3">🔧 AddAttributes Method</div>
+  <div class="text-gray-300 text-base space-y-2">
+    <div>• Fills inline array first, then extends to slice</div>
+    <div>• <code class="text-orange">WalkAttributes</code> iterates efficiently over both</div>
+    <div>• Zero heap allocations for typical log records</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+The Record API uses a clever inline attributes optimization inspired by slog's design.
+
+[click] The key insight is an inline array that holds the first 5 attributes directly in the Record struct. This covers 95% of all logging use-cases without any heap allocation. Only when you have more than 5 attributes does it allocate a separate slice.
+
+[click] The AddAttributes method fills the inline array first, then extends to the slice when needed. WalkAttributes efficiently iterates over both the inline array and the slice. For typical log records with just a few attributes, this means zero heap allocations.
+
+This design achieves the critical goal: calls to Emit on the hot path are extremely fast because most Records never trigger a heap allocation.
+-->
+
 
