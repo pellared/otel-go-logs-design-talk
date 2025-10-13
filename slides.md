@@ -1182,5 +1182,90 @@ Here are the key takeaways from our OpenTelemetry Go Logs API design journey:
 The most important lesson: good API design is a process, not a destination. It requires discipline, measurement, and the humility to test your assumptions against reality.
 -->
 
+---
+layout: center
+class: text-center
+---
+
+# Questions?
+
+<div class="text-6xl mb-8">🙋‍♀️🙋‍♂️</div>
+
+<!--
+I apparently spend too much time talking.
+Time for questions!
+-->
+
+---
+layout: center
+---
+
+# Thank You!
+
+This presentation: <https://pellared.github.io/otel-go-logs-design-talk>
+
+<div class="text-lg mx-auto space-y-2">
+
+<span v-click class="text-2xl">Special thanks 🙏</span>
+
+<v-clicks>
+
+- Liudmila Molkova, Trask Stalnaker, Ted Young, Austin Parker
+- Tyler Yahn, Cijo Thomas, Jonathan Amsterdam
+- OpenTelemetry Go and Specification SIG
+- Everyone who asked questions
+- GenAI (sic!)
+
+</v-clicks>
+</div>
+
+<div v-click>
+<div class="mt-8 text-xl text-red">
+  Don't let your logs be trash 🗑️
+</div>
+<div class="text-2xl mb-2 text-green">
+  May your logs be structured! 🎉
+</div>
+<div class="flex text-2xl gap-2">
+  <img src="./opentelemetry-logo-nav.png" alt="OpenTelemetry" class="h-8" />
+  <strong>
+    <span class="text-orange">Open</span>
+    <span class="text-blue">Telemetry</span>
+  </strong>
+  ❤️
+</div>
+</div>
+
+<br>
+
+<div v-click class="text-xl">
+
+**GitHub**: [@pellared](https://github.com/pellared)
+
+[**CNCF Slack**](https://slack.cncf.io/): Robert Pajak
+</div>
+
+<!--
+
+Thank you all for listening.
+I hope you learned something useful today.
+
+[click] Special credits to
+
+[click] People who continuously help with all the logs work
+
+[click] Those who helped me a lot during implementation of logs in OTel Go 
+
+[click] OTel contributors for reviewing my pull requests and providing a lot of comments
+
+[click] Thank you for all those that asked questions.
+
+[click] GenAI and Copilot that helped me a lot in preparing the presentation in 4 hours.
+
+[click] Now go forth and log responsibly!
+
+[click] Find me on GitHub as pellared or CNCF Slack as Robert Pajak.
+
+-->
 
 
