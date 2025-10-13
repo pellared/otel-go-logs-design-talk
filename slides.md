@@ -626,7 +626,38 @@ Our design process was quite structured and methodical.
 [click] We documented everything in a comprehensive design document - a markdown file that explains all our decisions, trade-offs, and rejected alternatives. This became our single source of truth and helped us think through edge cases.
 
 [click] We created a working prototype with extensive benchmarks. This wasn't just theoretical - we needed proof that our design decisions actually delivered the performance we promised. The benchmarks were inspired by slog's approach, since the Go team also prioritized speed and interoperability.
+-->
 
-The entire design is documented at github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md if you want to dive deeper.
+---
+layout: center
+class: text-center
+---
+
+# 📋 Design Document
+
+<div class="text-2xl mt-8 mb-12">
+  <span class="text-orange">Most design decisions</span> are documented
+</div>
+
+
+<div class="text-xl space-y-6 max-w-4xl mx-auto">
+  <div class="p-6 bg-gray-800 rounded-lg border border-gray-600">
+  <a href="https://github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md">
+    <div class="font-mono text-blue text-lg" hover:bg="white op-10">
+      github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md
+    </div>
+  </a>
+  </div>
+</div>
+
+
+<div class="text-lg mt-12 opacity-75">
+  Want to dive deeper? Check out the full design document!
+</div>
+
+<!--
+If you want to understand the full reasoning behind our design decisions, everything is documented in our design document.
+
+This isn't just a brief overview - it's a comprehensive analysis of our constraints, the trade-offs we considered, all the alternatives we rejected and why, plus detailed implementation explanations.
 -->
 
