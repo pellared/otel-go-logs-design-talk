@@ -489,3 +489,65 @@ This is the most common approach because it requires minimal changes to existing
 This gives you the most control and allows you to create rich, structured log records with all the OpenTelemetry features we just discussed.
 This is what we'll be focusing on for the rest of this talk.
 -->
+
+---
+layout: center
+---
+
+# Why we need OpenTelemetry Logs API?
+
+<div class="text-2xl text-left mx-auto space-y-4 max-w-5xl">
+
+<v-clicks>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  🌉 <div>
+    <div class="font-bold text-blue">Log bridges need it</div>
+    <div class="text-lg text-gray-300">Bridges translate existing logging calls to OpenTelemetry format</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  📚 <div>
+    <div class="font-bold text-green">Library instrumentation independence</div>
+    <div class="text-lg text-gray-300">Critical for libraries/frameworks to avoid coupling to specific logging libraries</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  🚀 <div>
+    <div class="font-bold text-orange">First-class logging experience</div>
+    <div class="text-lg text-gray-300">Direct API access without bridge overhead</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-purple">
+  🔗 <div>
+    <div class="font-bold text-purple">Cross-signal attribute reuse</div>
+    <div class="text-lg text-gray-300">Share attributes and context between traces, metrics, and logs</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Why do we actually need an OpenTelemetry Logs API? There are several compelling reasons:
+
+[click] First, log bridges need it. When you use a bridge like the log4j appender or slog handler, 
+they need to translate your regular logging calls into OpenTelemetry log records. 
+The API provides the standardized interface for this translation.
+
+[click] Second, it's critical for library and framework instrumentation. 
+Libraries that want to add OpenTelemetry instrumentation need to avoid coupling to specific logging frameworks like log4j or logrus.
+The Logs API provides a vendor-neutral way to emit telemetry without forcing applications to use a particular logging library.
+
+[click] Third, it gives application developers a proper, first-class way to emit logs directly through OpenTelemetry.
+You avoid the bridge overhead and get access to all the rich features of the OpenTelemetry data model without translation layers.
+
+[click] Finally, it enables cross-signal attribute reuse. 
+You can share attributes and context between your traces, metrics, and logs, 
+creating a more cohesive observability experience where all signals are naturally correlated.
+-->
+
