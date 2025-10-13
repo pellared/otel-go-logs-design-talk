@@ -574,3 +574,59 @@ This is where things get more technical and Go-specific.
 Some insights will be valuable even if you're working with other languages.
 -->
 
+---
+layout: center
+---
+
+# The Design Process
+
+<div class="text-2xl text-left mx-auto space-y-4 max-w-5xl">
+
+<v-clicks>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-blue">
+  🏗️ <div>
+    <div class="font-bold text-blue">Previous prototype existed</div>
+    <div class="text-lg text-gray-300">But this was about designing a proper, production-ready Logs API</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-green">
+  🎯 <div>
+    <div class="font-bold text-green">Define constraints and values with priorities</div>
+    <div class="text-lg text-gray-300">Specification compliance, performance, user-friendliness</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-orange">
+  📋 <div>
+    <div class="font-bold text-orange">Design document</div>
+    <div class="text-lg text-gray-300">Comprehensive markdown document explaining decisions and trade-offs</div>
+  </div>
+</div>
+
+<div class="flex items-center gap-6 p-6 bg-gray-800 rounded-lg border-l-4 border-purple">
+  🧪 <div>
+    <div class="font-bold text-purple">Working prototype with benchmarks</div>
+    <div class="text-lg text-gray-300">Proof of concept implementation to validate design decisions</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Our design process was quite structured and methodical.
+
+[click] We had a previous prototype that was created long before, but this was about designing a proper, production-ready Logs API that would meet all our requirements.
+
+[click] First, we defined our constraints and values with clear priorities. The key challenge was creating a performant API that was specification compliant with an intuitive and user-friendly design. Performance was seen as one of the most important characteristics for logging libraries in Go.
+
+[click] We documented everything in a comprehensive design document - a markdown file that explains all our decisions, trade-offs, and rejected alternatives. This became our single source of truth and helped us think through edge cases.
+
+[click] We created a working prototype with extensive benchmarks. This wasn't just theoretical - we needed proof that our design decisions actually delivered the performance we promised. The benchmarks were inspired by slog's approach, since the Go team also prioritized speed and interoperability.
+
+The entire design is documented at github.com/open-telemetry/opentelemetry-go/blob/main/log/DESIGN.md if you want to dive deeper.
+-->
+
