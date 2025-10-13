@@ -686,7 +686,7 @@ These priorities guided every decision we made.
 layout: center
 ---
 
-# The Prototype Development
+# Prototype Development
 
 <div class="text-2xl text-left mx-auto space-y-6 max-w-5xl">
 
@@ -785,5 +785,7 @@ class: text-center
 If you want to understand the full reasoning behind our design decisions, everything is documented in our design document.
 
 This isn't just a brief overview - it's a comprehensive analysis of our constraints, the trade-offs we considered, all the alternatives we rejected and why, plus detailed implementation explanations.
+
+The document also served a crucial practical purpose: it helped us avoid checking the same proposals multiple times and provided a clear record of what proposals had already been validated. This prevented us from going in circles and ensured we didn't waste time re-evaluating ideas we'd already tested and rejected.
 -->
 
