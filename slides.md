@@ -750,6 +750,52 @@ This rigorous approach helped us avoid performance regressions and ensured our d
 
 ---
 layout: center
+---
+
+# Benchstat Comparison Example
+
+
+```sh
+$ benchstat old.txt new.txt
+goos: linux
+goarch: amd64
+pkg: go.opentelemetry.io/otel/log/internal
+cpu: Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz
+
+                        │    old.txt    │                 new.txt                  │
+                        │    sec/op     │     sec/op      vs base                  │
+Emit/writer/3_attrs-16     209.2n ± 11%     224.5n ±  9%     +7.26% (p=0.035 n=10)
+Emit/writer/40_attrs-16    1.601µ ± 22%     3.176µ ±  8%    +98.44% (p=0.000 n=10)
+Slog/3_attrs-16            214.2n ±  9%     209.1n ±  3%     -2.40% (p=0.035 n=10)
+Slog/10_attrs-16           618.9n ± 11%    1195.5n ±  8%    +93.15% (p=0.000 n=10)
+
+                        │    old.txt     │                 new.txt                 │
+                        │      B/op      │     B/op      vs base                   │
+Emit/writer/3_attrs-16      48.00 ± 0%       48.00 ± 0%         ~ (p=1.000 n=10) ¹
+Emit/writer/10_attrs-16     88.00 ± 0%      408.00 ± 0%  +363.64% (p=0.000 n=10)
+Slog/3_attrs-16             0.000 ± 0%       0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Slog/10_attrs-16            209.0 ± 0%      1168.0 ± 0%  +458.85% (p=0.000 n=10)
+
+                        │   old.txt    │                new.txt                 │
+                        │  allocs/op   │  allocs/op   vs base                   │
+Emit/writer/3_attrs-16    4.000 ± 0%      4.000 ± 0%         ~ (p=1.000 n=10) ¹
+Emit/writer/10_attrs-16   7.000 ± 0%      8.000 ± 0%   +14.29% (p=0.000 n=10)
+Slog/3_attrs-16           0.000 ± 0%      0.000 ± 0%         ~ (p=1.000 n=10) ¹
+Slog/10_attrs-16          1.000 ± 0%      5.000 ± 0%  +400.00% (p=0.000 n=10)
+```
+
+<!--
+This is a real example of benchstat output that we used to validate design decisions.
+
+You can see the comparison between different approaches.
+
+This is exactly what "test, don't trust" looks like.
+
+Every major design decision was backed by similar benchstat comparisons.
+-->
+
+---
+layout: center
 class: text-center
 ---
 
@@ -788,4 +834,6 @@ This isn't just a brief overview - it's a comprehensive analysis of our constrai
 
 The document also served a crucial practical purpose: it helped us avoid checking the same proposals multiple times and provided a clear record of what proposals had already been validated. This prevented us from going in circles and ensured we didn't waste time re-evaluating ideas we'd already tested and rejected.
 -->
+
+
 
