@@ -119,3 +119,60 @@ This talk is going to cover the following topics:
 
 [click] OTel Go Logs design decisions.
 -->
+
+---
+layout: center
+---
+
+<h1 class="flex gap-2">
+<code>uname</code>
+<span class="flex gap-2">
+  <img src="./opentelemetry-logo-nav.png" alt="OpenTelemetry" class="h-10" />
+  <strong>
+    <span class="text-orange">Open</span>
+    <span class="text-blue">Telemetry</span>
+  </strong>
+</span>
+</h1>
+
+<div class="text-2xl text-left mx-auto space-y-6 max-w-3xl">
+
+<v-clicks>
+
+A **framework** for generating, processing, and exporting telemetry data:
+
+📊 **traces** - distributed request flows
+
+📈 **metrics** - numerical measurements over time
+
+📝 **logs** - timestamped records
+
+🔍 **profiles** - performance profiling data
+
+<div class="text-xl mt-8 text-orange">
+  One standard to observe them all 💍
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+For those who might be new to OpenTelemetry, let me give you a quick overview.
+
+[click] OpenTelemetry is a framework for generating, processing, and exporting telemetry data.
+It provides a unified approach to observability across different signals such as
+
+[click] traces
+
+[click] metrics
+
+[click] logs
+
+[click] profiles
+
+[click] The beauty of OpenTelemetry is that it gives you one standard way to instrument your applications, regardless of the language or backend you're using.
+Whether you're sending data to Jaeger, Prometheus, Splunk, or any other observability platform, OpenTelemetry provides the common foundation.
+-->
+
+
