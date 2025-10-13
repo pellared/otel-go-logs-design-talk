@@ -882,6 +882,59 @@ The pressure is enormous because if we got this wrong, we'd either have an unusa
 layout: center
 ---
 
+# Initial Prototype API
+
+<div class="text-xl space-y-8 max-w-5xl mx-auto">
+
+<v-clicks>
+
+```go
+type Logger interface {
+    Emit(ctx context.Context, options ...LogRecordOption)
+}
+```
+
+<div class="text-lg space-y-4">
+
+```go
+// Usage example.
+logger.Emit(ctx, log.WithAttributes(
+    attribute.String("operation", "main"),
+))
+```
+
+</div>
+
+<div class="p-4 bg-gray-800 rounded-lg border-l-4 border-orange">
+  <div class="font-bold text-orange mb-2">🔧 Options-based approach</div>
+  <div class="text-gray-300">Flexible, familiar pattern from elsewhere in OTel</div>
+</div>
+
+<div class="p-4 bg-gray-800 rounded-lg border-l-4 border-red">
+  <div class="font-bold text-red mb-2">⚠️ Performance concerns</div>
+  <div class="text-gray-300">Allocations for variadic arguments conflicted with zero-allocation goals</div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+Our journey started with this prototype API from PR #3606. We initially chose an options-based approach because it felt familiar - we used similar patterns elsewhere in OpenTelemetry.
+
+[click] The usage was clean and flexible. You could pass various options to configure your log record, building it up piece by piece with method chaining.
+
+[click] This approach had some nice properties. It was familiar to anyone who had used other OpenTelemetry APIs. It was flexible - you could easily add new options without breaking existing code.
+
+[click] But we had a problem. The variadic arguments pattern creates allocations - every time you call Emit with options, Go has to allocate a slice to hold those arguments. This directly conflicted with our zero-allocation goals for high-performance applications.
+
+So we moved to a different approach - one that would give us the flexibility we needed while meeting our performance requirements.
+-->
+
+---
+layout: center
+---
+
 # Logger.Emit Signature
 
 <div class="text-xl space-y-8 max-w-5xl mx-auto">
@@ -889,7 +942,9 @@ layout: center
 <v-clicks>
 
 ```go
-func (l *Logger) Emit(ctx context.Context, r Record)
+type Logger interface {
+    Emit(ctx context.Context, r Record)
+}
 ```
 
 <div class="p-4 bg-gray-800 rounded-lg border-l-4 border-blue">
