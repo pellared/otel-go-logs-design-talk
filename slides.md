@@ -1083,5 +1083,46 @@ Getting to our current design wasn't straightforward. We evaluated many differen
 [click] Every single alternative was rejected for concrete reasons - usually performance, memory safety, or API consistency concerns. This shows how much thought went into getting the design right.
 -->
 
+---
+layout: center
+class: text-center
+---
+
+# Evolution Continues
+
+<div class="text-xl space-y-3 max-w-5xl mx-auto">
+
+<v-clicks>
+
+<div class="p-3 bg-gray-800 rounded-lg border-l-4 border-blue">
+  <div class="font-bold text-blue text-xl mb-3">🔄 Specification Changes</div>
+  <div class="text-gray-300 text-base space-y-2">
+    <div>• Ongoing work to add complex values to attributes in <strong>all signals</strong></div>
+  </div>
+</div>
+
+<div class="p-3 bg-gray-800 rounded-lg border-l-4 border-green">
+  <div class="font-bold text-green text-xl mb-3">🎯 Reuse attribute package</div>
+  <div class="text-gray-300 text-base space-y-2">
+    <div>• Would allow reusing <code class="text-orange">attribute</code> package instead of <code class="text-blue">log.KeyValue</code></div>
+    <div>• Could simplify cross-signal attribute sharing</div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+The design story doesn't end here. Our work continues as the OpenTelemetry specification itself evolves.
+
+[click] The OpenTelemetry specification is a living document that continues to evolve. New features and improvements are being added regularly. Our Go implementation must adapt to these changes.
+One particularly interesting ongoing change is the work to add complex values to attributes across all OpenTelemetry signals - traces, metrics, and logs. Currently, only logs support complex attribute values. 
+
+[click] If this change goes through, we could potentlly reuse the existing attribute package instead of our specialized log.KeyValue types. This would simplify cross-signal attribute sharing and reduce the overall API surface.
+
+The key lesson here is that good API design isn't just about getting it right once - it's about building something that can evolve gracefully as requirements change. Our methodical approach to design decisions, comprehensive documentation, and performance validation gives us the foundation to adapt to future specification changes while maintaining the performance and user experience that makes the API valuable.
+-->
+
 
 
